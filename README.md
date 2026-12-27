@@ -25,4 +25,4 @@
 - **加上章程草案連結**：把公開連結填進 `config.js` 的 `charterUrl`。
 - **修改後端**：改完 Apps Script 後，要在「部署 → 管理部署作業 → 編輯」選「新版本」，網址才會用到新的程式，而且網址不會變。
 
-字型為 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)（SIL OFL 1.1，見 `fonts/OFL.txt`），只收錄頁面用到的字。
+標題字型為 [Iansui 芫荽](https://github.com/ButTaiwan/iansui)（SIL OFL 1.1，見 `fonts/OFL.txt`），只收錄頁面用到的字。

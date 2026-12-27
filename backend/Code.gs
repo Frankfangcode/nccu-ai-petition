@@ -130,7 +130,7 @@ function formSheet_(ss, page) {
   // 欄寬比例取自課外組「發起人連署書」範本
   [36, 118, 108, 134, 36, 118, 108, 134].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.getRange(1, 1, FIRST_ROW + PER_COL, 8)
-    .setFontFamily('LXGW WenKai TC').setFontSize(12).setVerticalAlignment('middle').setHorizontalAlignment('center');
+    .setFontFamily('Iansui').setFontSize(12).setVerticalAlignment('middle').setHorizontalAlignment('center');
   sh.getRange(1, 1, 1, 8).merge().setValue(ORG + '發起人連署書').setFontSize(17).setFontWeight('bold').setWrap(true);
   sh.getRange(2, 1, 1, 8).merge().setValue(STATEMENT).setHorizontalAlignment('left').setWrap(true);
   sh.getRange(3, 1, 1, 8).setValues([['', '系級', '學號', '姓名（親簽）', '', '系級', '學號', '姓名（親簽）']]);
