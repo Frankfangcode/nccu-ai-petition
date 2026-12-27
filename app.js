@@ -13,6 +13,7 @@
   for (let i = 0; i < 30; i++) mini.appendChild(document.createElement('i'));
   function showCount(n) {
     [...mini.children].forEach((c, i) => c.classList.toggle('on', i < n));
+    if (!n) return;
     const t = $('tally'), left = cfg.goal - n;
     t.innerHTML = left > 0
       ? `已有 <strong>${n}</strong> 人連署，<br>還差 <strong>${left}</strong> 人。`
