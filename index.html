@@ -1,72 +1,93 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-step="info">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>人工智慧應用學士學位學程系學會 發起人連署書</title>
-<meta name="description" content="政大人工智慧應用學士學位學程系學會成立連署，用手機填資料、簽名，一分鐘完成。">
-<meta property="og:title" content="人工智慧應用學士學位學程系學會 發起人連署書">
-<meta property="og:description" content="用手機填資料、簽名，一分鐘完成。">
+<title>人工智慧應用學士學位學程系學會 成立連署</title>
+<meta name="description" content="政大人工智慧應用學士學位學程系學會成立連署，用手機填資料、簽名，一分鐘完成">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frankfangcode.github.io/nccu-ai-petition/">
+<meta property="og:title" content="人工智慧應用學士學位學程系學會 成立連署">
+<meta property="og:description" content="需要 30 位同學簽名，用手機一分鐘完成">
+<meta property="og:image" content="https://frankfangcode.github.io/nccu-ai-petition/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#dfe5ee">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M5 20c4-9 7-10 7-5s-3 8 1 5 5-9 7-7-2 7 1 7 4-2 6-4' fill='none' stroke='%231f3fa8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/iansui.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<meta name="theme-color" content="#1e36d4">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/goround-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/goround-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
-  <header class="head">
-    <h1><span>國立政治大學</span><span>人工智慧應用學士學位學程</span><span>系學會發起人連署書</span></h1>
-    <div class="tally">
-      <div class="mini" id="mini" aria-hidden="true"></div>
-      <p id="tally" role="status">填好資料、簽個名就完成，大約一分鐘。</p>
+  <section class="poster">
+    <h1><span>人工智慧應用學士學位學程</span><span>系學會成立連署</span></h1>
+    <div class="wall" id="wall"><canvas id="marks" role="img" aria-label="三十筆字跡排成 AI，每多一個人簽名就多寫一筆"></canvas><canvas id="next" aria-hidden="true"></canvas></div>
+    <div class="tally" role="status">
+      <p id="tally">需要 30 人簽名</p>
+      <p class="sub"><span id="rule">才能向學校申請成立</span><span class="you" id="you" hidden>黃色那一筆留給你</span></p>
     </div>
-  </header>
+  </section>
 
-  <form id="step-info" class="step" novalidate>
-    <div class="sheet">
+  <section class="panel">
+    <form id="step-info" class="step" novalidate>
+      <fieldset class="field" id="years">
+        <legend class="ph"><span>你是哪一學年度</span><span>申請上 AI 學程雙主修的</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="year" value="112" required><span><b>112</b>2023 年</span></label>
+          <label><input type="radio" name="year" value="113"><span><b>113</b>2024 年</span></label>
+          <label><input type="radio" name="year" value="114"><span><b>114</b>2025 年</span></label>
+          <label><input type="radio" name="year" value="115"><span><b>115</b>2026 年</span></label>
+        </div>
+        <p class="help ph"><span>這份連署限人工智慧應用學士學位學程的</span><span>雙主修同學</span></p>
+      </fieldset>
       <div class="field"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" required maxlength="30" enterkeyhint="next"></div>
-      <div class="field"><label for="sid">學號</label><input id="sid" name="sid" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" enterkeyhint="next"></div>
-      <div class="field"><label for="dept">系級</label><input id="dept" name="dept" autocomplete="off" required maxlength="30" placeholder="例如 資管三乙" enterkeyhint="next"></div>
+      <div class="pair">
+        <div class="field"><label for="sid">學號</label><input id="sid" name="sid" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" enterkeyhint="next"></div>
+        <div class="field"><label for="dept">系級</label><input id="dept" name="dept" autocomplete="off" required maxlength="30" placeholder="資管三乙" enterkeyhint="next"></div>
+      </div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="80" enterkeyhint="next"></div>
-      <div class="field"><label for="phone">電話<small>選填</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" enterkeyhint="done"></div>
-    </div>
-    <p class="error" id="info-error" role="alert"></p>
-    <button class="primary" type="submit">下一步：簽名</button>
-    <details class="privacy">
-      <summary>你的資料會怎麼用</summary>
-      <p>由人工智慧應用學士學位學程系學會籌備團隊蒐集，只用於向學校申請成立系學會，以及聯絡你參加成立大會，使用到成立程序完成為止。送交學校的連署書會列出你的系級、學號和簽名；Email 和電話只有籌備團隊看得到。</p>
-      <p>想查詢、更正或刪除，直接跟傳連結給你的籌備同學說。不填必填欄位就無法完成連署。</p>
-    </details>
-  </form>
+      <div class="field"><label for="phone">聯絡電話（選填）</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" enterkeyhint="done"></div>
+      <p class="error" id="info-error" role="alert"></p>
+      <button class="go" type="submit">下一步，簽名</button>
+      <details>
+        <summary>你的資料會怎麼用</summary>
+        <p>由人工智慧應用學士學位學程系學會籌備團隊蒐集，只用於向學校申請成立系學會，以及聯絡你參加成立大會，使用到成立程序完成為止。</p>
+        <p>送交學校的連署書會列出你的系級、學號和簽名。雙主修學年度用來確認連署資格，Email 和電話用來聯絡，都只有籌備團隊看得到。</p>
+        <p>想查詢、更正或刪除，直接跟傳連結給你的籌備同學說。必填欄位沒有填，就無法完成連署。</p>
+      </details>
+    </form>
 
-  <section id="step-sign" class="step" hidden>
-    <p class="statement">我認同本社團的目標及宗旨，並願意於社團成立大會中出席或成為本社社員，特此簽名。</p>
-    <p class="charter" id="charter" hidden>簽名前請先讀<a id="charter-link" target="_blank" rel="noopener">章程草案</a>。</p>
-    <div class="pad">
-      <div class="pad-head"><span id="pad-who"></span><button type="button" class="plain" id="clear" disabled>清除重簽</button></div>
-      <canvas id="canvas" aria-label="簽名區，用手指或滑鼠簽名"></canvas>
-      <p class="hint" id="hint">用手指在這裡簽名</p>
-    </div>
-    <p class="note">發起人須為本校在學學生，請勿代替他人簽名。</p>
-    <p class="error" id="sign-error" role="alert"></p>
-    <button class="primary" type="button" id="submit" disabled>送出連署</button>
-    <button class="plain back" type="button" id="back">回去改資料</button>
-  </section>
+    <section id="step-sign" class="step" hidden>
+      <div class="bar"><button type="button" class="text" id="back"><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>改資料</button><span id="who"></span></div>
+      <h2 id="sign-title" tabindex="-1">請簽名</h2>
+      <p class="statement">我認同本社團的目標及宗旨，並願意於社團成立大會中出席或成為本社社員，特此簽名。</p>
+      <p class="statement" id="charter" hidden>簽名前請先讀<a id="charter-link" target="_blank" rel="noopener">章程草案</a>。</p>
+      <div class="pad" id="pad">
+        <canvas id="canvas" aria-label="簽名區，用手指或滑鼠簽名"></canvas>
+        <p class="hint" id="hint">在這裡寫下你的名字</p>
+        <button type="button" class="clear" id="clear" hidden>重寫</button>
+      </div>
+      <p class="error" id="sign-error" role="alert"></p>
+      <button class="go" type="button" id="submit" disabled><span>送出連署</span><svg viewBox="0 0 64 22" width="58" height="20" aria-hidden="true"><path pathLength="100" d="M3 14C8 2 14 1 12 8S7 21 12 19 21 3 24 5s-7 15-1 13S32 5 35 7s-6 12 0 10 7-8 10-7-2 8 3 6 6-4 13-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="note ph"><span>發起人須為本校在學學生，</span><span>請勿代替他人簽名</span></p>
+    </section>
 
-  <section id="step-done" class="step" hidden>
-    <h2 id="done-title" tabindex="-1">連署完成</h2>
-    <table class="row">
-      <thead><tr><th></th><th>系級</th><th>學號</th><th>姓名（親簽）</th></tr></thead>
-      <tbody><tr><td id="d-no"></td><td id="d-dept"></td><td id="d-sid"></td><td id="d-sig"></td></tr></tbody>
-    </table>
-    <p id="done-text"></p>
-    <button class="primary" type="button" id="share">把連結傳給其他同學</button>
-    <p class="note" id="share-note" role="status"></p>
+    <section id="step-done" class="step" hidden>
+      <h2 id="done-title" tabindex="-1"></h2>
+      <p class="ph"><span>簽名已經放進連署書，</span><span>可以關掉這個頁面了</span></p>
+      <p class="record" id="record"></p>
+      <button class="go" type="button" id="share">傳連結給同學</button>
+      <p class="note" id="done-more"></p>
+      <p class="note" id="share-note" role="status"></p>
+    </section>
+    <noscript><p class="error">請開啟瀏覽器的 JavaScript 才能簽名。</p></noscript>
   </section>
-  <noscript><p class="error">請開啟瀏覽器的 JavaScript 才能簽名。</p></noscript>
 </main>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

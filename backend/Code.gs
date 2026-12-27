@@ -10,7 +10,8 @@
 const ORG = '國立政治大學人工智慧應用學士學位學程系學會';
 const FORM = '連署書';
 const LIST = '名單';
-const LIST_HEAD = ['編號', '簽署時間', '姓名', '學號', '系級', 'Email', '聯絡電話', '簽名', '簽名原始檔', '送出代碼'];
+const LIST_HEAD = ['編號', '簽署時間', '姓名', '學號', '系級', '雙主修學年度', 'Email', '聯絡電話', '簽名', '簽名原始檔', '送出代碼'];
+const COL = { sid: 4, sig: 9, raw: 10, token: 11 };
 const STATEMENT = '我認同本社團的目標及宗旨，並願意於社團成立大會中出席或成為本社社員，特此簽名。';
 const FOOTNOTE = '(發起人須為本校在學學生，簽名前請詳讀社團章程草案；請勿代替他人簽名。)';
 const PER_COL = 15, PER_PAGE = 30, FIRST_ROW = 4, MAX_SIGNERS = 300;
@@ -44,12 +45,14 @@ function doPost(e) {
     name: clean_(d.name, 30),
     sid: clean_(d.sid, 12).toUpperCase().replace(/\s/g, ''),
     dept: clean_(d.dept, 30),
+    year: clean_(d.year, 3),
     email: clean_(d.email, 80),
     phone: clean_(d.phone, 20),
     sig: String(d.sig || ''),
     token: clean_(d.token, 60)
   };
   if (!p.name || !p.dept) return json_({ ok: false, error: 'missing' });
+  if (!/^1[12]\d$/.test(p.year) || +p.year < 112) return json_({ ok: false, error: 'year' });
   if (!/^\d{3}[0-9A-Z]{6}$/.test(p.sid)) return json_({ ok: false, error: 'sid' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) return json_({ ok: false, error: 'email' });
   if (!/^data:image\/png;base64,[A-Za-z0-9+\/=]{200,48000}$/.test(p.sig)) return json_({ ok: false, error: 'signature' });
@@ -61,21 +64,21 @@ function doPost(e) {
     const list = listSheet_(ss);
     const n = count_(list);
     if (n > 0) {
-      const i = list.getRange(2, 4, n, 1).getValues().findIndex(r => String(r[0]).toUpperCase() === p.sid);
+      const i = list.getRange(2, COL.sid, n, 1).getValues().findIndex(r => String(r[0]).toUpperCase() === p.sid);
       if (i >= 0) {
         // 同一次送出因為網路斷線而重送，視為成功；其他情況是同學號重複簽署
-        if (p.token && String(list.getRange(i + 2, 10).getValue()) === p.token) return json_({ ok: true, no: i + 1, count: n });
+        if (p.token && String(list.getRange(i + 2, COL.token).getValue()) === p.token) return json_({ ok: true, no: i + 1, count: n });
         return json_({ ok: false, error: 'duplicate' });
       }
     }
     if (n >= MAX_SIGNERS) return json_({ ok: false, error: 'full' });
 
     const no = n + 1, row = no + 1;
-    list.getRange(row, 1, 1, LIST_HEAD.length).setNumberFormats([['0', 'yyyy/mm/dd hh:mm:ss', '@', '@', '@', '@', '@', '@', '@', '@']]);
+    list.getRange(row, 1, 1, LIST_HEAD.length).setNumberFormats([['0', 'yyyy/mm/dd hh:mm:ss'].concat(Array(LIST_HEAD.length - 2).fill('@'))]);
     list.getRange(row, 1, 1, LIST_HEAD.length)
-      .setValues([[no, new Date(), p.name, p.sid, p.dept, p.email, p.phone, '', p.sig, p.token]]);
+      .setValues([[no, new Date(), p.name, p.sid, p.dept, p.year, p.email, p.phone, '', p.sig, p.token]]);
     list.setRowHeight(row, 44);
-    list.getRange(row, 8).setNumberFormat('General').setValue(image_(p.sig, p.name));
+    list.getRange(row, COL.sig).setNumberFormat('General').setValue(image_(p.sig, p.name));
     place_(ss, no, p);
     SpreadsheetApp.flush();
     return json_({ ok: true, no: no, count: no });
@@ -95,7 +98,7 @@ function rebuild() {
     if (!n) return;
     const rows = list.getRange(2, 1, n, LIST_HEAD.length).getValues();
     list.getRange(2, 1, n, 1).setValues(rows.map((r, i) => [i + 1]));
-    rows.forEach((r, i) => place_(ss, i + 1, { sid: String(r[3]), dept: String(r[4]), name: String(r[2]), sig: String(r[8]) }));
+    rows.forEach((r, i) => place_(ss, i + 1, { sid: String(r[3]), dept: String(r[4]), name: String(r[2]), sig: String(r[COL.raw - 1]) }));
   } finally {
     lock.releaseLock();
   }
@@ -155,8 +158,8 @@ function listSheet_(ss) {
   sh = ss.insertSheet(LIST, ss.getSheets().length);
   sh.getRange(1, 1, 1, LIST_HEAD.length).setValues([LIST_HEAD]).setFontWeight('bold').setBackground('#e8ecf6');
   sh.setFrozenRows(1);
-  [50, 150, 90, 100, 120, 230, 120, 140, 80, 80].forEach((w, i) => sh.setColumnWidth(i + 1, w));
-  sh.hideColumns(9, 2);
+  [50, 150, 90, 100, 120, 100, 230, 120, 140, 80, 80].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  sh.hideColumns(COL.raw, 2);
   return sh;
 }
 
