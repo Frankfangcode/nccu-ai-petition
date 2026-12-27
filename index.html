@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人工智慧應用學士學位學程系學會 發起人連署書</title>
+<meta name="description" content="政大人工智慧應用學士學位學程系學會成立連署，用手機填資料、簽名，一分鐘完成。">
+<meta property="og:title" content="人工智慧應用學士學位學程系學會 發起人連署書">
+<meta property="og:description" content="用手機填資料、簽名，一分鐘完成。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe5ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M5 20c4-9 7-10 7-5s-3 8 1 5 5-9 7-7-2 7 1 7 4-2 6-4' fill='none' stroke='%231f3fa8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/kai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="head">
+    <h1><span>國立政治大學</span><span>人工智慧應用學士學位學程</span><span>系學會發起人連署書</span></h1>
+    <div class="tally">
+      <div class="mini" id="mini" aria-hidden="true"></div>
+      <p id="tally" role="status">填好資料、簽個名就完成，大約一分鐘。</p>
+    </div>
+  </header>
+
+  <form id="step-info" class="step" novalidate>
+    <div class="sheet">
+      <div class="field"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" required maxlength="30" enterkeyhint="next"></div>
+      <div class="field"><label for="sid">學號</label><input id="sid" name="sid" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" enterkeyhint="next"></div>
+      <div class="field"><label for="dept">系級</label><input id="dept" name="dept" autocomplete="off" required maxlength="30" placeholder="例如 資管三乙" enterkeyhint="next"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="80" enterkeyhint="next"></div>
+      <div class="field"><label for="phone">電話<small>選填</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" enterkeyhint="done"></div>
+    </div>
+    <p class="error" id="info-error" role="alert"></p>
+    <button class="primary" type="submit">下一步：簽名</button>
+    <details class="privacy">
+      <summary>你的資料會怎麼用</summary>
+      <p>由人工智慧應用學士學位學程系學會籌備團隊蒐集，只用於向學校申請成立系學會，以及聯絡你參加成立大會，使用到成立程序完成為止。送交學校的連署書會列出你的系級、學號和簽名；Email 和電話只有籌備團隊看得到。</p>
+      <p>想查詢、更正或刪除，直接跟傳連結給你的籌備同學說。不填必填欄位就無法完成連署。</p>
+    </details>
+  </form>
+
+  <section id="step-sign" class="step" hidden>
+    <p class="statement">我認同本社團的目標及宗旨，並願意於社團成立大會中出席或成為本社社員，特此簽名。</p>
+    <p class="charter" id="charter" hidden>簽名前請先讀<a id="charter-link" target="_blank" rel="noopener">章程草案</a>。</p>
+    <div class="pad">
+      <div class="pad-head"><span id="pad-who"></span><button type="button" class="plain" id="clear" disabled>清除重簽</button></div>
+      <canvas id="canvas" aria-label="簽名區，用手指或滑鼠簽名"></canvas>
+      <p class="hint" id="hint">用手指在這裡簽名</p>
+    </div>
+    <p class="note">發起人須為本校在學學生，請勿代替他人簽名。</p>
+    <p class="error" id="sign-error" role="alert"></p>
+    <button class="primary" type="button" id="submit" disabled>送出連署</button>
+    <button class="plain back" type="button" id="back">回去改資料</button>
+  </section>
+
+  <section id="step-done" class="step" hidden>
+    <h2 id="done-title" tabindex="-1">連署完成</h2>
+    <table class="row">
+      <thead><tr><th></th><th>系級</th><th>學號</th><th>姓名（親簽）</th></tr></thead>
+      <tbody><tr><td id="d-no"></td><td id="d-dept"></td><td id="d-sid"></td><td id="d-sig"></td></tr></tbody>
+    </table>
+    <p id="done-text"></p>
+    <button class="primary" type="button" id="share">把連結傳給其他同學</button>
+    <p class="note" id="share-note" role="status"></p>
+  </section>
+  <noscript><p class="error">請開啟瀏覽器的 JavaScript 才能簽名。</p></noscript>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

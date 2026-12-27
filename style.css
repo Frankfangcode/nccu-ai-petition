@@ -1,0 +1,90 @@
+@font-face { font-family: 'Petition Kai'; src: url('fonts/kai.woff2') format('woff2'); font-display: swap; }
+:root {
+  --desk: #dfe5ee;      /* 桌面 */
+  --paper: #ffffff;     /* 連署書 */
+  --ink: #1b1d22;       /* 印刷字 */
+  --rule: #3a3e48;      /* 表格線 */
+  --pen: #1f3fa8;       /* 原子筆藍 */
+  --soft: #586072;      /* 次要說明 */
+  --alert: #b3261e;
+  --kai: 'Petition Kai', 'BiauKai', 'DFKai-SB', 'Kaiti TC', 'LXGW WenKai TC', serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--desk); color: var(--ink);
+  font: 16px/1.65 -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+main {
+  max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: var(--paper);
+  padding: 28px 20px calc(36px + env(safe-area-inset-bottom));
+}
+h1 { font-family: var(--kai); font-weight: 400; font-size: clamp(23px, 6.7vw, 30px); line-height: 1.4; text-align: center; }
+h1 span { display: block; }
+h2 { font-family: var(--kai); font-weight: 400; font-size: 26px; line-height: 1.4; text-align: center; outline: none; }
+
+/* 縮小版連署書：左右各 15 格，簽一個填一格 */
+.tally { display: flex; align-items: center; gap: 16px; margin: 20px auto 24px; width: fit-content; max-width: 100%; }
+.tally p { font-size: 15px; color: var(--soft); line-height: 1.6; }
+.tally strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mini { flex: none; display: grid; grid-template: repeat(15, 6px) / repeat(2, 38px); grid-auto-flow: column; border: 1px solid var(--rule); }
+.mini i { border-bottom: 1px solid #c3c9d5; position: relative; }
+.mini i:nth-child(15n) { border-bottom: 0; }
+.mini i:nth-child(-n+15) { border-right: 1px solid var(--rule); }
+.mini i.on::after { content: ''; position: absolute; left: 16%; right: 20%; top: 1px; bottom: 1px; background: var(--pen); border-radius: 2px 4px 1px 3px; }
+.mini i:nth-child(3n).on::after { right: 32%; }
+.mini i:nth-child(4n+1).on::after { left: 24%; right: 12%; }
+
+/* 填寫欄位做成官方表格的樣子 */
+.sheet { border: 1px solid var(--rule); }
+.field { display: grid; grid-template-columns: 84px 1fr; border-bottom: 1px solid var(--rule); }
+.field:last-child { border-bottom: 0; }
+.field label { display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: var(--kai); font-size: 18px; line-height: 1.2; border-right: 1px solid var(--rule); }
+.field small { font: 12px/1.3 -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif; color: var(--soft); margin-top: 2px; }
+.field input { width: 100%; min-width: 0; height: 54px; border: 0; border-radius: 0; background: transparent; padding: 0 14px; font: inherit; font-size: 17px; color: var(--pen); -webkit-appearance: none; appearance: none; }
+.field input::placeholder { color: #7d8596; }
+.field input:focus { outline: 2px solid var(--pen); outline-offset: -2px; }
+.field.bad { background: #fdf0ee; }
+
+.error { color: var(--alert); font-size: 15px; line-height: 1.55; margin-top: 12px; }
+.error:empty { display: none; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.primary { display: block; width: 100%; min-height: 54px; margin-top: 18px; border: 0; border-radius: 4px; background: var(--pen); color: #fff; font-size: 17px; font-weight: 600; }
+.primary:active { background: #17318a; }
+.primary:disabled { background: #a9b3cb; cursor: default; }
+.plain { border: 0; background: none; color: var(--pen); padding: 10px 6px; min-height: 44px; font-size: 15px; }
+.plain:disabled { color: #8a92a3; cursor: default; }
+.back { display: block; margin: 6px auto 0; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+.privacy { margin-top: 20px; font-size: 14px; color: var(--soft); }
+.privacy summary { padding: 8px 0; cursor: pointer; }
+.privacy p + p { margin-top: 8px; }
+
+.statement { font-family: var(--kai); font-size: 19px; line-height: 1.7; }
+.charter { margin-top: 8px; font-size: 15px; }
+.charter a { color: var(--pen); }
+.pad { position: relative; margin-top: 16px; border: 1px solid var(--rule); }
+.pad-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); padding-left: 14px; padding-right: 8px; }
+.pad-head span { font-family: var(--kai); font-size: 17px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pad canvas { display: block; width: 100%; height: 230px; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.hint { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; color: #7d8596; pointer-events: none; }
+.note { font-size: 14px; color: var(--soft); margin-top: 10px; }
+
+.row { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 20px 0 16px; }
+.row th, .row td { border: 1px solid var(--rule); text-align: center; padding: 6px 4px; overflow-wrap: anywhere; line-height: 1.35; }
+.row th { font-family: var(--kai); font-weight: 400; font-size: 16px; }
+.row td { height: 64px; font-size: 15px; }
+.row th:first-child { width: 11%; } .row th:nth-child(2) { width: 25%; } .row th:nth-child(3) { width: 28%; }
+.row img { display: block; max-width: 100%; max-height: 52px; margin: 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .row img { animation: ink .9s ease-out both; }
+  @keyframes ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+@media (min-width: 620px) {
+  body { padding: 40px 0; }
+  main { min-height: 0; padding: 44px 48px 40px; }
+  .pad canvas { height: 260px; }
+}
